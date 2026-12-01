@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive exploratory data visualization dashboard using the Seaborn Tips dataset.">
+  <title>Tips & Trends | Data Visualization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">T</span><span>tips<span class="brand-light">&trends</span><small>DATA STORIES</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span>◫</span> Overview</a>
+      <a class="nav-item" href="#charts"><span>▥</span> Visualizations</a>
+      <a class="nav-item" href="#insights"><span>✧</span> Key insights</a>
+      <a class="nav-item" href="#dataset"><span>▤</span> Dataset explorer</a>
+      <div class="sidebar-bottom">
+        <div class="source-card"><span class="source-dot"></span><div><b>Seaborn Tips</b><small>Open sample dataset</small></div></div>
+        <p>PROJECT 02 · DATA SCIENCE & AI</p>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">Analytics <span>/</span> Data visualization</div><div class="top-actions"><span class="live-dot"></span><span id="dataStatus">Loading dataset…</span><button id="downloadCsv" class="outline-btn">↓ Export CSV</button></div></header>
+      <section class="hero" id="overview">
+        <div><div class="eyebrow">EXPLORATORY DATA VISUALIZATION</div><h1>Small details.<br><em>Big insights.</em></h1><p>Explore what restaurant bills, tips and dining patterns reveal in the classic Seaborn Tips dataset.</p></div>
+        <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-stat"><span>DATASET</span><b>Tips</b><small>Restaurant transactions</small></div><div class="spark">✳</div></div>
+      </section>
+      <section class="metrics" id="metrics">
+        <article class="metric"><span class="metric-icon purple">＄</span><div><small>AVERAGE BILL</small><b id="avgBill">—</b><span>per dining visit</span></div></article>
+        <article class="metric"><span class="metric-icon peach">↗</span><div><small>AVERAGE TIP</small><b id="avgTip">—</b><span>per dining visit</span></div></article>
+        <article class="metric"><span class="metric-icon blue">▦</span><div><small>DINING RECORDS</small><b id="recordCount">—</b><span>observations</span></div></article>
+        <article class="metric"><span class="metric-icon green">％</span><div><small>AVERAGE TIP RATE</small><b id="tipRate">—</b><span>tip ÷ bill</span></div></article>
+      </section>
+      <section class="section-head" id="charts"><div><div class="eyebrow">THE VISUAL STORY</div><h2>Four views of the data</h2><p>Each chart answers a different question. Use the filters to explore the dataset.</p></div><div class="filter-wrap"><label for="dayFilter">DAY</label><select id="dayFilter"><option value="All">All days</option><option>Thur</option><option>Fri</option><option>Sat</option><option>Sun</option></select><label for="timeFilter">MEAL</label><select id="timeFilter"><option value="All">All meals</option><option>Lunch</option><option>Dinner</option></select></div></section>
+      <section class="chart-grid">
+        <article class="chart-card"><div class="card-top"><div><span class="chart-number">01 / DISTRIBUTION</span><h3>Most bills are in the lower range</h3></div><span class="chart-tag">Histogram</span></div><div class="chart-area"><canvas id="histChart"></canvas></div><p class="takeaway" id="histTakeaway">Loading insight…</p></article>
+        <article class="chart-card"><div class="card-top"><div><span class="chart-number">02 / COMPARISON</span><h3>Tip amounts vary across days</h3></div><span class="chart-tag">Box plot view</span></div><div class="chart-area"><div id="boxPlotChart" class="boxplot-area"></div></div><p class="takeaway" id="boxTakeaway">Loading insight…</p></article>
+        <article class="chart-card"><div class="card-top"><div><span class="chart-number">03 / RELATIONSHIP</span><h3>Larger bills tend to receive larger tips</h3></div><span class="chart-tag">Scatter plot</span></div><div class="chart-area"><canvas id="scatterChart"></canvas></div><p class="takeaway" id="scatterTakeaway">Loading insight…</p></article>
+        <article class="chart-card"><div class="card-top"><div><span class="chart-number">04 / CORRELATION</span><h3>Numerical variables move together</h3></div><span class="chart-tag">Correlation matrix</span></div><div class="heatmap-wrap" id="heatmap"></div><p class="takeaway" id="heatTakeaway">Loading insight…</p></article>
+      </section>
+      <section class="insight-section" id="insights"><div class="section-head compact"><div><div class="eyebrow">WHAT THE DATA SAYS</div><h2>Key takeaways</h2><p>Short, evidence-based interpretations of the visualizations.</p></div></div><div class="insight-grid" id="insightCards"></div><div class="note"><b>Interpret with care</b><span>Correlation describes association, not cause. These observations describe this sample of restaurant transactions and should not be generalized to every restaurant.</span></div></section>
+      <section class="dataset-section" id="dataset"><div class="section-head compact"><div><div class="eyebrow">LOOK CLOSER</div><h2>Dataset explorer</h2><p>Search and inspect the records used in this analysis.</p></div><div class="table-tools"><input id="searchInput" type="search" placeholder="Search records…"><button id="downloadReport" class="outline-btn">↓ Download summary</button></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Total bill (USD)</th><th>Tip (USD)</th><th>Sex</th><th>Smoker</th><th>Day</th><th>Time</th><th>Party size</th></tr></thead><tbody id="tableBody"><tr><td colspan="8">Loading dataset…</td></tr></tbody></table></div><div class="table-foot"><span id="tableCount">—</span><div><button id="prevPage" class="page-btn">←</button><span id="pageInfo">1 / 1</span><button id="nextPage" class="page-btn">→</button></div></div></section>
+      <footer><span>TIPs & TRENDS · PROJECT 02</span><span>Built with HTML · CSS · JavaScript · Chart.js</span><a href="https://github.com/mwaskom/seaborn-data" target="_blank" rel="noopener">Dataset source ↗</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body></html>
